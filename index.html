@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>光之本命职业测试</title>
+    <meta name="description" content="FF14 玩家向娱乐人格测试：24 道题，测测你的本命职业精神状态。" />
+    <meta property="og:title" content="光之本命职业测试" />
+    <meta property="og:description" content="24 道题，从日常性格、艾欧泽亚生活和战斗习惯里，审判你最像哪一种职业精神状态。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="aether-field" aria-hidden="true"></canvas>
+    <main class="shell">
+      <section class="hero" id="intro-panel">
+        <div class="hero-copy">
+          <p class="kicker">FF14 玩家向 · 娱乐测试</p>
+          <h1>测测你的本命职业</h1>
+          <p class="lede">
+            24 道题，从日常性格、艾欧泽亚生活和战斗习惯里，审判你最像哪一种职业精神状态。
+          </p>
+          <div class="actions">
+            <button class="primary" id="start-btn">开始测试</button>
+            <button class="ghost" id="gallery-btn">职业图鉴</button>
+          </div>
+          <p class="disclaimer">非官方同人娱乐测试，与 SQUARE ENIX 或《最终幻想 XIV》官方无关联。</p>
+        </div>
+      </section>
+
+      <section class="quiz hidden" id="quiz-panel" aria-live="polite">
+        <header class="quiz-head">
+          <div>
+            <p class="kicker" id="question-count">Question 1 / 24</p>
+            <h2 id="question-title"></h2>
+          </div>
+          <button class="icon-btn" id="restart-btn" title="重新开始" aria-label="重新开始">↻</button>
+        </header>
+        <div class="progress"><span id="progress-bar"></span></div>
+        <div class="options" id="options"></div>
+      </section>
+
+      <section class="result hidden" id="result-panel">
+        <div class="result-top">
+          <div class="job-sigil" id="result-sigil"></div>
+          <div>
+            <p class="kicker">你的本命职业</p>
+            <h2 id="result-name"></h2>
+            <p id="result-role"></p>
+          </div>
+        </div>
+        <p class="result-desc" id="result-desc"></p>
+        <div class="meter-grid" id="meter-grid"></div>
+        <div class="share-box">
+          <div>
+            <p class="kicker">Share</p>
+            <h3>把你的职业审判发给亲友</h3>
+            <p id="share-hint">发布到互联网后，这里会自动显示当前页面二维码。</p>
+          </div>
+          <div class="qr-wrap" id="qr-wrap" aria-label="测试页面二维码"></div>
+        </div>
+        <div class="result-actions">
+          <button class="primary" id="again-btn">再测一次</button>
+          <button class="ghost" id="show-gallery-btn">查看全部职业</button>
+        </div>
+      </section>
+
+      <section class="gallery hidden" id="gallery-panel">
+        <header class="gallery-head">
+          <div>
+            <p class="kicker">Job Archive</p>
+            <h2>职业图鉴</h2>
+          </div>
+          <button class="ghost" id="back-btn">返回</button>
+        </header>
+        <div class="job-grid" id="job-grid"></div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
